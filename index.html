@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Dashboard keuangan sederhana untuk pemilik UMKM — pantau pemasukan, pengeluaran, dan keuntungan usaha Anda." />
+  <title>UMKM Cashflow Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       HEADER & NAVIGASI
+       ============================================================ -->
+  <header id="header" role="banner">
+    <div class="header-inner">
+
+      <!-- Brand -->
+      <div class="header-brand">
+        <div class="header-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 14.93V18h-2v-1.07C9.4 16.52 8 15.14 8 13h2c0 1.1.9 2 2 2s2-.9 2-2c0-1.1-.9-2-2-2-2.21 0-4-1.79-4-4 0-1.86 1.4-3.39 3-3.86V2h2v1.14c1.6.47 3 2 3 3.86h-2c0-1.1-.9-2-2-2s-2 .9-2 2 .9 2 2 2c2.21 0 4 1.79 4 4 0 1.86-1.4 3.39-3 3.93z"/>
+          </svg>
+        </div>
+        <div class="header-title">
+          <h1>UMKM Cashflow Dashboard</h1>
+          <p>Pantau pemasukan dan pengeluaran usaha Anda.</p>
+        </div>
+      </div>
+
+      <!-- Filter Periode -->
+      <nav class="header-filter" role="navigation" aria-label="Filter periode">
+        <span class="filter-label">Periode:</span>
+        <div class="filter-tabs" id="filter-tabs" role="group" aria-label="Pilih periode"></div>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- ============================================================
+       KONTEN UTAMA
+       ============================================================ -->
+  <main id="main" role="main">
+
+    <!-- A. BANNER KONDISI KEUANGAN -->
+    <section aria-labelledby="banner-heading">
+      <h2 id="banner-heading" class="sr-only">Kondisi Keuangan Usaha</h2>
+      <div id="banner" class="untung" role="status" aria-live="polite">
+        <!-- Diisi oleh JavaScript -->
+      </div>
+    </section>
+
+    <!-- B. KPI CARDS -->
+    <section aria-labelledby="kpi-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="kpi-heading" class="section-title">Ringkasan Keuangan</h2>
+          <p class="section-subtitle">Angka-angka penting usaha Anda dalam satu tampilan.</p>
+        </div>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-card pemasukan" id="kpi-pemasukan" tabindex="0" role="article" aria-label="Total Pemasukan">
+          <!-- Diisi oleh JavaScript -->
+        </div>
+        <div class="kpi-card pengeluaran" id="kpi-pengeluaran" tabindex="0" role="article" aria-label="Total Pengeluaran">
+          <!-- Diisi oleh JavaScript -->
+        </div>
+        <div class="kpi-card untung" id="kpi-untung" tabindex="0" role="article" aria-label="Untung Bersih">
+          <!-- Diisi oleh JavaScript -->
+        </div>
+        <div class="kpi-card margin" id="kpi-margin" tabindex="0" role="article" aria-label="Margin Untung">
+          <!-- Diisi oleh JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- C. VISUALISASI DATA -->
+    <section aria-labelledby="grafik-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="grafik-heading" class="section-title">Visualisasi Data Keuangan</h2>
+          <p class="section-subtitle">Grafik yang memudahkan memahami kondisi keuangan usaha.</p>
+        </div>
+      </div>
+
+      <!-- Grafik Tren Bulanan (lebar penuh) -->
+      <div class="chart-card full-width" style="margin-bottom:20px">
+        <div class="chart-card-header">
+          <div>
+            <div class="chart-title">📊 Tren Pemasukan &amp; Pengeluaran Bulanan</div>
+            <div class="chart-subtitle">Perbandingan pemasukan dan pengeluaran setiap bulan, Jun–Nov 2026</div>
+          </div>
+          <div class="chart-legend" aria-label="Legenda grafik">
+            <div class="legend-item">
+              <div class="legend-dot" style="background:#16A34A"></div>
+              <span>Pemasukan</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-dot" style="background:#DC2626"></div>
+              <span>Pengeluaran</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-dot" style="background:#0F766E;width:8px;height:8px;border-radius:50%"></div>
+              <span>Untung Bersih</span>
+            </div>
+          </div>
+        </div>
+        <div id="grafik-bulanan">
+          <!-- Diisi oleh JavaScript -->
+        </div>
+      </div>
+
+      <!-- Grid dua kolom: Kategori Pengeluaran + Sumber Pemasukan -->
+      <div class="chart-grid">
+
+        <!-- Pengeluaran per Kategori -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <div class="chart-title">📤 Pengeluaran per Kategori</div>
+              <div class="chart-subtitle">Diurutkan dari pengeluaran terbesar</div>
+            </div>
+          </div>
+          <div id="grafik-kategori">
+            <!-- Diisi oleh JavaScript -->
+          </div>
+        </div>
+
+        <!-- Sumber Pemasukan -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <div class="chart-title">💰 Sumber Pemasukan</div>
+              <div class="chart-subtitle">Penjualan Toko vs Penjualan Online</div>
+            </div>
+          </div>
+          <div id="grafik-sumber">
+            <!-- Diisi oleh JavaScript -->
+          </div>
+        </div>
+
+        <!-- Metode Pembayaran -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <div class="chart-title">💳 Metode Pembayaran</div>
+              <div class="chart-subtitle">Distribusi berdasarkan cara bayar</div>
+            </div>
+          </div>
+          <div id="grafik-metode">
+            <!-- Diisi oleh JavaScript -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- D. INSIGHT UNTUK ANDA -->
+    <section aria-labelledby="insight-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="insight-heading" class="section-title">💡 Insight untuk Anda</h2>
+          <p class="section-subtitle">Analisis otomatis berdasarkan data transaksi usaha Anda.</p>
+        </div>
+      </div>
+      <div class="insight-grid" id="insight-container">
+        <!-- Diisi oleh JavaScript -->
+      </div>
+    </section>
+
+    <!-- E. TABEL RIWAYAT TRANSAKSI -->
+    <section id="tabel-section" aria-labelledby="tabel-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="tabel-heading" class="section-title">🗂️ Riwayat Transaksi</h2>
+          <p class="section-subtitle">Semua transaksi usaha Anda, diurutkan dari yang terbaru.</p>
+        </div>
+      </div>
+      <div class="section-card">
+        <!-- Kontrol Pencarian & Filter -->
+        <div class="table-controls" role="search" aria-label="Cari dan filter transaksi">
+          <div class="search-wrap">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+            </svg>
+            <input
+              type="search"
+              id="tabel-search"
+              class="search-input"
+              placeholder="Cari keterangan atau kategori…"
+              aria-label="Cari transaksi berdasarkan keterangan atau kategori"
+            />
+          </div>
+
+          <label for="tabel-filter-tipe" class="sr-only">Filter jenis transaksi</label>
+          <select id="tabel-filter-tipe" class="filter-select" aria-label="Filter jenis transaksi">
+            <option value="">Semua Jenis</option>
+            <option value="Pemasukan">Pemasukan</option>
+            <option value="Pengeluaran">Pengeluaran</option>
+          </select>
+
+          <label for="tabel-filter-kat" class="sr-only">Filter kategori</label>
+          <select id="tabel-filter-kat" class="filter-select" aria-label="Filter kategori">
+            <option value="">Semua Kategori</option>
+            <option value="Penjualan Toko">Penjualan Toko</option>
+            <option value="Penjualan Online">Penjualan Online</option>
+            <option value="Bahan Baku">Bahan Baku</option>
+            <option value="Gaji">Gaji</option>
+            <option value="Sewa">Sewa</option>
+            <option value="Pemasaran">Pemasaran</option>
+            <option value="Listrik">Listrik</option>
+            <option value="Lain-lain">Lain-lain</option>
+          </select>
+        </div>
+
+        <!-- Tabel -->
+        <div class="table-scroll" role="region" aria-label="Tabel riwayat transaksi" tabindex="0">
+          <table>
+            <caption class="sr-only">Riwayat transaksi usaha, diurutkan dari yang terbaru</caption>
+            <thead>
+              <tr>
+                <th scope="col">Tanggal</th>
+                <th scope="col">Keterangan</th>
+                <th scope="col">Kategori</th>
+                <th scope="col">Metode</th>
+                <th scope="col">Jenis</th>
+                <th scope="col" class="text-right">Jumlah</th>
+              </tr>
+            </thead>
+            <tbody id="tabel-body">
+              <!-- Diisi oleh JavaScript -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+          <div class="pagination-info" id="tabel-info" aria-live="polite">Memuat…</div>
+          <div class="pagination-controls" id="tabel-pagination" role="navigation" aria-label="Navigasi halaman tabel">
+            <!-- Diisi oleh JavaScript -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- F. FORM CATAT TRANSAKSI BARU -->
+    <section id="form-section" aria-labelledby="form-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="form-heading" class="section-title">✏️ Catat Transaksi Baru</h2>
+          <p class="section-subtitle">Tambahkan transaksi baru. Data tersimpan di browser Anda.</p>
+        </div>
+      </div>
+      <div class="section-card">
+        <div style="padding:24px">
+          <form id="form-transaksi" novalidate aria-label="Form pencatatan transaksi baru">
+            <div class="form-grid">
+
+              <!-- Tanggal -->
+              <div class="form-group">
+                <label class="form-label" for="f-tanggal">
+                  Tanggal <span class="form-required" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="date"
+                  id="f-tanggal"
+                  class="form-input"
+                  required
+                  aria-required="true"
+                  aria-describedby="f-tanggal-err"
+                />
+                <span class="form-error-msg" id="f-tanggal-err" role="alert"></span>
+              </div>
+
+              <!-- Jenis Transaksi -->
+              <div class="form-group">
+                <label class="form-label" for="f-tipe">
+                  Jenis Transaksi <span class="form-required" aria-hidden="true">*</span>
+                </label>
+                <select id="f-tipe" class="form-select" required aria-required="true">
+                  <option value="Pemasukan">Pemasukan</option>
+                  <option value="Pengeluaran">Pengeluaran</option>
+                </select>
+              </div>
+
+              <!-- Kategori -->
+              <div class="form-group">
+                <label class="form-label" for="f-kategori">
+                  Kategori <span class="form-required" aria-hidden="true">*</span>
+                </label>
+                <select id="f-kategori" class="form-select" required aria-required="true">
+                  <!-- Diisi oleh JavaScript berdasarkan tipe -->
+                </select>
+              </div>
+
+              <!-- Keterangan -->
+              <div class="form-group">
+                <label class="form-label" for="f-keterangan">
+                  Keterangan <span class="form-required" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="f-keterangan"
+                  class="form-input"
+                  placeholder="cth: Penjualan eceran pagi"
+                  maxlength="100"
+                  required
+                  aria-required="true"
+                  aria-describedby="f-keterangan-err"
+                />
+                <span class="form-error-msg" id="f-keterangan-err" role="alert"></span>
+              </div>
+
+              <!-- Jumlah -->
+              <div class="form-group">
+                <label class="form-label" for="f-jumlah">
+                  Jumlah (Rp) <span class="form-required" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="number"
+                  id="f-jumlah"
+                  class="form-input"
+                  placeholder="cth: 500000"
+                  min="1"
+                  step="1000"
+                  required
+                  aria-required="true"
+                  aria-describedby="f-jumlah-err"
+                />
+                <span class="form-error-msg" id="f-jumlah-err" role="alert"></span>
+              </div>
+
+              <!-- Metode Pembayaran -->
+              <div class="form-group">
+                <label class="form-label" for="f-metode">
+                  Metode Pembayaran <span class="form-required" aria-hidden="true">*</span>
+                </label>
+                <select id="f-metode" class="form-select" required aria-required="true">
+                  <option value="Tunai">Tunai</option>
+                  <option value="Transfer Bank">Transfer Bank</option>
+                  <option value="E-Wallet">E-Wallet</option>
+                  <option value="QRIS">QRIS</option>
+                </select>
+              </div>
+
+            </div><!-- /form-grid -->
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="btn-simpan">
+                💾 Simpan Transaksi
+              </button>
+              <button type="reset" class="btn btn-outline">
+                🔄 Bersihkan Form
+              </button>
+              <button type="button" class="btn btn-danger" id="btn-reset-data">
+                ⚠️ Reset ke Data Awal
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main><!-- /main -->
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer role="contentinfo">
+    <div class="footer-inner">
+      <p class="footer-disclaimer">
+        📌 Angka ini membantu memantau usaha, bukan pengganti akuntan atau saran keuangan profesional.
+      </p>
+      <p class="footer-privacy">
+        🔒 Data transaksi yang ditambahkan hanya tersimpan di browser perangkat Anda.
+      </p>
+      <p class="footer-copy">© 2026 UMKM Cashflow Dashboard</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notifikasi -->
+  <div id="toast" aria-live="assertive" aria-atomic="true"></div>
+
+  <!-- Scripts (urutan: data.js → script.js) -->
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>
